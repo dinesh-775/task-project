@@ -14,26 +14,24 @@ function AddTaskForm({ setTask, taskList }) {
   };
 
   return (
-    <div className="w-[450px] bg-blue-500 p-5 rounded-xl shadow-lg">
-      <h1 className="text-4xl font-bold text-center text-white mb-5">
+    <div className="w-full max-w-md bg-blue-500 p-5 rounded-xl shadow-lg">
+
+      <h1 className="text-3xl font-bold text-center text-white mb-5">
         Add Task
       </h1>
 
-      <form
-        onSubmit={handleSubmit(submitForm)}
-        className="space-y-4"
-      >
+      <form onSubmit={handleSubmit(submitForm)} className="space-y-4">
+
         {/* Image URL */}
         <div>
           <input
             type="text"
             placeholder="Image URL"
-            className="w-full p-2 rounded text-black"
+            className="w-full p-2 rounded text-black outline-none focus:ring-2 focus:ring-black"
             {...register("url", { required: true })}
           />
-
           {errors.url && (
-            <p className="text-red-200">URL Required!</p>
+            <p className="text-red-200 text-sm">URL Required!</p>
           )}
         </div>
 
@@ -42,7 +40,7 @@ function AddTaskForm({ setTask, taskList }) {
           <input
             type="text"
             placeholder="Product Name"
-            className="w-full p-2 rounded text-black"
+            className="w-full p-2 rounded text-black outline-none focus:ring-2 focus:ring-black"
             {...register("name", {
               required: true,
               minLength: 5,
@@ -50,13 +48,11 @@ function AddTaskForm({ setTask, taskList }) {
           />
 
           {errors.name?.type === "required" && (
-            <p className="text-red-200">
-              Product Name Required!
-            </p>
+            <p className="text-red-200 text-sm">Product Name Required!</p>
           )}
 
           {errors.name?.type === "minLength" && (
-            <p className="text-red-200">
+            <p className="text-red-200 text-sm">
               Minimum 5 characters required!
             </p>
           )}
@@ -67,12 +63,12 @@ function AddTaskForm({ setTask, taskList }) {
           <input
             type="text"
             placeholder="Brand"
-            className="w-full p-2 rounded text-black"
+            className="w-full p-2 rounded text-black outline-none focus:ring-2 focus:ring-black"
             {...register("brand", { required: true })}
           />
 
           {errors.brand && (
-            <p className="text-red-200">Brand Required!</p>
+            <p className="text-red-200 text-sm">Brand Required!</p>
           )}
         </div>
 
@@ -81,7 +77,7 @@ function AddTaskForm({ setTask, taskList }) {
           <input
             type="text"
             placeholder="Description"
-            className="w-full p-2 rounded text-black"
+            className="w-full p-2 rounded text-black outline-none focus:ring-2 focus:ring-black"
             {...register("description", {
               required: true,
               minLength: 20,
@@ -90,19 +86,17 @@ function AddTaskForm({ setTask, taskList }) {
           />
 
           {errors.description?.type === "required" && (
-            <p className="text-red-200">
-              Description Required!
-            </p>
+            <p className="text-red-200 text-sm">Description Required!</p>
           )}
 
           {errors.description?.type === "minLength" && (
-            <p className="text-red-200">
+            <p className="text-red-200 text-sm">
               Minimum 20 characters required!
             </p>
           )}
 
           {errors.description?.type === "maxLength" && (
-            <p className="text-red-200">
+            <p className="text-red-200 text-sm">
               Maximum 40 characters allowed!
             </p>
           )}
@@ -113,7 +107,7 @@ function AddTaskForm({ setTask, taskList }) {
           <input
             type="number"
             placeholder="Price"
-            className="w-full p-2 rounded text-black"
+            className="w-full p-2 rounded text-black outline-none focus:ring-2 focus:ring-black"
             {...register("price", {
               required: true,
               valueAsNumber: true,
@@ -121,7 +115,7 @@ function AddTaskForm({ setTask, taskList }) {
           />
 
           {errors.price && (
-            <p className="text-red-200">Price Required!</p>
+            <p className="text-red-200 text-sm">Price Required!</p>
           )}
         </div>
 
@@ -129,11 +123,12 @@ function AddTaskForm({ setTask, taskList }) {
         <div className="text-center">
           <button
             type="submit"
-            className="bg-black text-white px-5 py-2 rounded hover:bg-gray-800"
+            className="bg-black text-white px-6 rounded hover:bg-gray-800 transition "
           >
             Add Task
           </button>
         </div>
+
       </form>
     </div>
   );
